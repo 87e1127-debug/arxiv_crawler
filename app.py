@@ -24,7 +24,7 @@ from process_all_papers import (
     _summarize_with_retry,
     _truncate_title,
 )
-from summarize_paper import ENV_PATH, MODEL, _load_api_key, summarize_paper
+from summarize_paper import MODEL, _load_api_key, summarize_paper
 
 BASE_DIR = Path(__file__).parent
 
@@ -113,8 +113,8 @@ def page_dashboard() -> None:
 
     if not _api_key_configured():
         st.error(
-            f"Gemini API 키가 설정되지 않았습니다. `{ENV_PATH.name}` 파일에 "
-            "`GEMINI_API_KEY=your_key` 형식으로 추가하세요."
+            "Gemini API 키가 설정되지 않았습니다. Streamlit Cloud에서는 "
+            "Advanced settings > Secrets에 `GEMINI_API_KEY`를 추가하세요."
         )
 
     st.subheader("📚 최근 논문")
@@ -260,7 +260,8 @@ def page_summarize() -> None:
 
     if not _api_key_configured():
         st.error(
-            f"API 키가 필요합니다. `{ENV_PATH.name}`에 `GEMINI_API_KEY`를 설정하세요."
+            "API 키가 필요합니다. Streamlit Cloud에서는 "
+            "Advanced settings > Secrets에 `GEMINI_API_KEY`를 추가하세요."
         )
         return
 

@@ -53,9 +53,20 @@ def _load_api_key() -> str:
                 return value.strip()
 
     api_key = os.environ.get("GEMINI_API_KEY")
-    if not api_key:
-        raise ValueError("GEMINI_API_KEY를 .env.local 또는 환경변수에 설정하세요.")
-    return api_key
+    if api_key:
+        return api_key
+
+    try:
+        import streamlit as st
+
+        if "GEMINI_API_KEY" in st.secrets:
+            return st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        pass
+
+    raise ValueError(
+        "GEMINI_API_KEY를 .env.local, 환경변수, 또는 Streamlit secrets에 설정하세요."
+    )
 
 
 def _build_prompt(title: str, abstract: str) -> str:
